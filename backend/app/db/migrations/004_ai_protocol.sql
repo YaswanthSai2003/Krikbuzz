@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS ai_protocol (
+ id INTEGER PRIMARY KEY,
+ revision INTEGER NOT NULL);

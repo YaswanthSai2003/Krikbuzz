@@ -1,0 +1,840 @@
+@media (min-width: 381px) and (max-width: 820px) {
+  .app .soundKey {
+    width: clamp(70px, calc(100vw - 310px), 78px);
+    gap: 6px;
+    font-size: 12px;
+  }
+  .app .soundLabel {
+    display: inline;
+  }
+  .app .soundKey svg {
+    width: 16px;
+  }
+  .app .soundWrap {
+    margin-right: 4px;
+  }
+}
+@media (max-width: 1170px) {
+  .frame {
+    width: 95%;
+  }
+  .layout,
+  .stream,
+  aside,
+  .charts {
+    gap: 16px;
+  }
+  .pad {
+    padding: 19px;
+  }
+  .over,
+  .overDetail {
+    gap: 11px;
+  }
+  .rounds {
+    gap: 5px;
+    max-width: 30vw;
+  }
+  .over .rounds {
+    inline-size: 193px;
+  }
+  .round {
+    width: 28px;
+    height: 28px;
+  }
+  .strip {
+    gap: 10px;
+  }
+  .metrics div {
+    padding-inline: 14px;
+  }
+  .metrics dt {
+    font-size: 12px;
+  }
+  .metrics dd {
+    font-size: 15px;
+  }
+  .filters button {
+    min-width: 37px;
+    padding-inline: 10px;
+  }
+  .feedTitle {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+  .charts section {
+    padding: 18px;
+  }
+  .charts .wheelBody {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(118px, 32%);
+  }
+  .charts .shotKey {
+    padding: 10px 7px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .charts .histogram svg {
+    width: 25px;
+  }
+  .ticker .frame {
+    gap: 12px;
+  }
+  .miniOver {
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .hit:before,
+  .hit:after {
+    width: 21px;
+    box-shadow: none;
+  }
+}
+@media (max-width: 1000px) {
+  .demoNumber {
+    display: none;
+  }
+  .metrics div {
+    flex-direction: column;
+    gap: 0;
+    padding-inline: 16px;
+  }
+  .feedRow {
+    gap: 12px;
+    padding: 17px;
+  }
+  .feedRow time,
+  .recentTag,
+  .blast,
+  .endBalls {
+    display: none;
+  }
+  .feedRow:is(.six, .four, .out):after {
+    width: 12%;
+  }
+  .hit:before,
+  .hit:after {
+    width: 11px;
+  }
+  .team {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .flag {
+    width: 24px;
+    height: 16px;
+  }
+  .onField .sectionTitle {
+    padding-inline: 16px;
+  }
+  .onField :is(th, td):first-child {
+    padding-left: 16px;
+  }
+  .onField :is(th, td):last-child {
+    padding-right: 16px;
+  }
+  .bowlingLine {
+    padding-inline: 16px;
+  }
+  .filters button {
+    min-width: 31px;
+    padding-inline: 8px;
+  }
+  .feedTitle h2 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .miniOver {
+    display: none;
+  }
+  .up {
+    margin-left: auto;
+  }
+  #score {
+    --stage: 246px;
+  }
+}
+@media (max-width: 820px) {
+  html {
+    scroll-padding: 54px 0 82px;
+  }
+  .app main.frame {
+    width: 100%;
+    padding: 0 0 calc(76px + env(safe-area-inset-bottom));
+  }
+  .toolbar,
+  .ticker .frame {
+    width: calc(100% - 28px);
+    gap: 7px;
+  }
+
+  .app .board {
+    border-radius: 0;
+  }
+  .app #score {
+    --stage: 219px;
+    padding: 17px 0;
+  }
+  .app:is(.page-live, .page-analysis) #score {
+    --art: clamp(132px, 39vw, 205px);
+    min-height: 0;
+    padding: var(--art) 0 12px;
+  }
+  /* Share the score column centres with the portrait artwork. */
+  .app:is(.page-live, .page-analysis) .portraits {
+    mask-image: linear-gradient(
+      black 0,
+      black calc(var(--art) - 24px),
+      transparent calc(var(--art) + 8px)
+    );
+  }
+  .app:is(.page-live, .page-analysis) .portraits i {
+    top: 5px;
+    bottom: auto;
+    height: var(--art);
+    transform: translateX(-50%);
+  }
+  .app:is(.page-live, .page-analysis) .portraits i:first-child {
+    left: 25%;
+  }
+  .app:is(.page-live, .page-analysis) .portraits i:last-child {
+    left: 75%;
+    right: auto;
+  }
+  .teams {
+    width: 61%;
+    grid-template-columns: minmax(0, 1fr) 25% minmax(0, 1fr);
+  }
+  .app:is(.page-live, .page-analysis) .teams {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: 0;
+    padding-bottom: 10px;
+  }
+  .app:is(.page-live, .page-analysis) .clash {
+    position: absolute;
+    top: calc(var(--art) * 0.53);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .app:is(.page-live, .page-analysis) .hit {
+    font-size: clamp(27px, 7.5vw, 42px);
+  }
+  .app:is(.page-live, .page-analysis) .hit.out {
+    font-size: clamp(20px, 6vw, 25px);
+  }
+  .app:is(.page-live, .page-analysis) .hit:before,
+  .app:is(.page-live, .page-analysis) .hit:after {
+    width: clamp(8px, 2.5vw, 22px);
+  }
+  .app:is(.page-live, .page-analysis) .smallCall b {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  .team {
+    font-size: 16px;
+  }
+  .team svg {
+    width: 15px;
+    height: 15px;
+  }
+  .flag {
+    width: 22px;
+    height: 15px;
+    border-radius: 3px;
+  }
+  .total b {
+    font-size: clamp(41px, 7vw, 55px);
+  }
+  .total span {
+    font-size: 13px;
+  }
+  .total,
+  .yet {
+    gap: 4px;
+  }
+  .yet {
+    font-size: 19px;
+    height: calc(clamp(41px, 7vw, 55px) + 24px);
+  }
+  .stats {
+    text-align: center;
+    font-size: 14px;
+    gap: 10px;
+    justify-content: center;
+  }
+  .stats:before,
+  .stats:after,
+  .metrics {
+    display: none;
+  }
+  .mobileRate {
+    display: inline;
+    white-space: nowrap;
+    color: #eff6ff;
+    font-weight: 580;
+    font-size: 12px;
+    border-left: 1px solid #ffffff54;
+    padding-left: 10px;
+  }
+  .meta {
+    gap: 9px;
+    font-size: 12px;
+  }
+  .scoreToolbar {
+    min-height: 42px;
+    padding: 8px 14px;
+    gap: 8px;
+  }
+  .strip {
+    padding: 14px 16px;
+  }
+  .over {
+    --ball-size: clamp(24px, 7vw, 32px);
+    --ball-gap: clamp(5px, 1.75vw, 9px);
+    justify-content: space-between;
+    width: min(100%, 560px);
+    margin: auto;
+  }
+  .rounds {
+    max-width: none;
+  }
+  .over .rounds {
+    gap: var(--ball-gap);
+    inline-size: calc(6 * var(--ball-size) + 5 * var(--ball-gap));
+  }
+  .over .round {
+    width: var(--ball-size);
+    height: var(--ball-size);
+  }
+  .hit {
+    font-size: 25px;
+  }
+  .hit.out {
+    font-size: 17px;
+  }
+  .smallCall svg {
+    width: 58px;
+  }
+  .smallCall b {
+    font-size: 18px;
+  }
+  .layout,
+  #insights {
+    width: min(calc(100% - 28px), 680px);
+    margin: 16px auto 0;
+    display: block;
+  }
+  .stream,
+  aside,
+  .charts {
+    gap: 14px;
+  }
+  .page-live:not(.panel-feed) #live,
+  .page-live:not(.panel-players) .onField,
+  .page-live.panel-predict .stream,
+  .page-ask .stream,
+  .app:not(.page-ask) #ask,
+  .app:not(.page-live.panel-predict) :is(#predict, #top) {
+    display: none;
+  }
+  .matchSections {
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 6px #0b214408;
+    background: var(--card);
+    border-block: 1px solid var(--rule);
+  }
+  .matchSections button {
+    flex: 1;
+    max-width: 168px;
+    height: 48px;
+    position: relative;
+    font-size: 14px;
+    font-weight: 630;
+    color: var(--text);
+  }
+  .matchSections button[aria-pressed='true'] {
+    color: var(--blue);
+    font-weight: 720;
+  }
+  .matchSections button[aria-pressed='true']:after {
+    content: '';
+    position: absolute;
+    inset: auto 14% -1px;
+    background: currentColor;
+    height: 3px;
+    border-radius: 4px 4px 0 0;
+  }
+  .ticker {
+    top: 0;
+  }
+  .ticker .frame {
+    height: 48px;
+    gap: 9px;
+  }
+  .miniRate,
+  .up .lastCall {
+    display: none;
+  }
+  .miniTeam {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .miniTeam b {
+    font-size: 18px;
+  }
+  .miniTeam span {
+    font-size: 12px;
+  }
+  .miniDetail {
+    font-size: 12px;
+    line-height: 1.2;
+    padding-left: 9px;
+    overflow-wrap: anywhere;
+  }
+  .up {
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .up svg {
+    height: 16px;
+  }
+  .toast {
+    top: 64px;
+    bottom: auto;
+  }
+  .feedTitle {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 13px;
+  }
+  .filterToggle {
+    display: flex;
+    font-size: 13px;
+    gap: 6px;
+    padding: 0 10px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    color: var(--text);
+  }
+  .filterToggle svg {
+    width: 16px;
+  }
+  .filterToggle[aria-expanded='true'] {
+    background: var(--gray);
+    color: var(--blue);
+  }
+  .filters:not(.reveal) {
+    display: none;
+  }
+  .filters {
+    width: 100%;
+    order: 3;
+  }
+  .filters button {
+    flex: 1;
+    min-height: 36px;
+  }
+  .feedRow {
+    gap: 10px;
+    padding: 16px 15px 16px 12px;
+  }
+  .balltime {
+    width: 2.35em;
+    font-size: 13px;
+    padding-top: 7px;
+  }
+  .run {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .call {
+    font-size: 15px;
+  }
+  .delivery p {
+    line-height: 1.5;
+  }
+  .feedRow .result {
+    display: none;
+  }
+  .feedBrief {
+    padding: 16px;
+  }
+  .end {
+    padding: 12px 16px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .end .endBalls {
+    display: none;
+  }
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .charts .wheelCard {
+    grid-row: auto;
+  }
+  .charts .wheelBody {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(108px, 32%);
+    gap: 8px;
+  }
+  .charts .shotKey {
+    font-size: 13px;
+    padding: 11px 6px;
+    gap: 6px;
+  }
+  .charts .shotKey b {
+    font-size: 16px;
+  }
+  .charts h2 {
+    font-size: 17px;
+  }
+  #insights .inningsTabs {
+    margin-bottom: 14px;
+  }
+  .entry input {
+    font-size: 16px;
+  }
+  #messages {
+    height: clamp(210px, 37vh, 410px);
+  }
+  footer {
+    width: min(calc(100% - 28px), 680px);
+    margin: 0 auto;
+    padding: 20px 2px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .app:not(.page-live, .page-analysis) :is(.portraits, .strip) {
+    display: none;
+  }
+  .app:not(.page-live, .page-analysis) #score {
+    --stage: 174px;
+    padding: 12px 0;
+  }
+}
+@media (max-width: 610px) {
+  .scoreToolbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  .scoreToolbar .phase {
+    font-size: 10px;
+    padding: 3px 6px;
+    letter-spacing: 0.025em;
+  }
+  .live {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+  .meta {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .miniTeam img {
+    display: none;
+  }
+  .stats {
+    max-width: calc(100% - 24px);
+    line-height: 1.4;
+  }
+  .sideText {
+    --score-size: clamp(42px, 11.5vw, 53px);
+    --overs-height: 18px;
+    --score-gap: 2px;
+  }
+  .total,
+  .yet {
+    margin-top: 3px;
+    gap: var(--score-gap);
+  }
+  .total b {
+    font-size: var(--score-size);
+  }
+  .yet {
+    height: calc(var(--score-size) + var(--score-gap) + var(--overs-height));
+    font-size: 19px;
+  }
+  .total span {
+    font-size: 12px;
+    line-height: var(--overs-height);
+  }
+  .stats {
+    font-size: 13px;
+  }
+  .teams {
+    width: 94%;
+  }
+  .app:not(.page-live, .page-analysis) .teamName {
+    display: none;
+  }
+  .app:not(.page-live, .page-analysis) .code {
+    display: flex;
+  }
+  .app:not(.page-live, .page-analysis) .team {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .app:not(.page-live, .page-analysis) .sideText {
+    --score-size: 35px;
+  }
+  .app:not(.page-live, .page-analysis) .yet {
+    font-size: 16px;
+  }
+  .app:not(.page-live, .page-analysis) .hit:after,
+  .app:not(.page-live, .page-analysis) .hit:before {
+    display: none;
+  }
+  .over,
+  .overDetail {
+    gap: 7px;
+  }
+  .over h3,
+  .overRuns {
+    font-size: 13px;
+  }
+  .over h3 svg {
+    display: none;
+  }
+  .rounds {
+    gap: 5px;
+  }
+  .round {
+    font-size: 12px;
+  }
+  .inningsTabs {
+    gap: 7px;
+  }
+  .inningsTabs button {
+    padding: 10px 7px;
+    font-size: 14px;
+    gap: 7px;
+  }
+  .inningsTabs img {
+    width: 24px;
+    height: 24px;
+  }
+  .inningsTabs small {
+    font-size: 11px;
+  }
+  .onField table,
+  table {
+    font-size: 13px;
+  }
+  .onField td,
+  .onField th,
+  td,
+  th {
+    padding-inline: 4px;
+  }
+  .onField .sectionTitle {
+    padding-block: 15px;
+  }
+  .sectionTitle h2,
+  h2 {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .onField tbody td b {
+    font-size: 14px;
+  }
+  .bowlingLine {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .link {
+    font-size: 12px;
+  }
+  .app .rankRow .sub {
+    display: none;
+  }
+  .pad,
+  .charts section {
+    padding: 17px;
+  }
+  .charts .histogram svg {
+    width: min(24px, 5vw);
+  }
+  .charts .momentum .sectionTitle > span {
+    font-size: 12px;
+  }
+  .runSources dt {
+    font-size: 12px;
+  }
+  #highlights h2 {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 380px) {
+  .ticker .frame {
+    gap: 6px;
+  }
+  .ticker .live,
+  .miniDetail:has(+ .miniOver + .muteNow) {
+    display: none;
+  }
+  .toolbar {
+    gap: 3px;
+  }
+  .strip {
+    padding: 12px 10px;
+  }
+  .over h3,
+  .overRuns,
+  .mobileRate {
+    font-size: 11px;
+  }
+  .stats {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .rounds {
+    gap: 4px;
+  }
+  .matchSections button {
+    font-size: 13px;
+  }
+  .layout,
+  #insights {
+    width: calc(100% - 20px);
+    margin-top: 12px;
+  }
+  .pad,
+  .charts section {
+    padding: 14px;
+  }
+  .feedTitle {
+    padding: 11px;
+    gap: 5px;
+  }
+  .feedRow {
+    gap: 7px;
+    padding-inline: 8px 11px;
+  }
+  .feedTitle h2 svg,
+  .bowlingLine svg,
+  .inningsTabs img {
+    display: none;
+  }
+  .bowlingLine {
+    font-size: 11px;
+  }
+  .onField .sectionTitle {
+    padding-inline: 11px;
+  }
+  .onField :is(td, th):first-child {
+    padding-left: 10px;
+  }
+  .onField :is(td, th):last-child {
+    padding-right: 10px;
+  }
+  .atGlance dt,
+  .phases span {
+    font-size: 11px;
+  }
+  .charts .sectionTitle {
+    gap: 5px;
+  }
+  .charts .wheelBody {
+    grid-template-columns: minmax(0, 1fr) 98px;
+  }
+  .charts .shotKey {
+    font-size: 12px;
+  }
+  .clearFilter,
+  .key > span {
+    font-size: 11px;
+  }
+  .entry {
+    padding: 5px;
+  }
+  .entry input {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 820px) {
+  #card {
+    width: min(calc(100% - 28px), 680px);
+    margin: 16px auto 0;
+  }
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .battingTable,
+  .bowlingTable,
+  .oversList,
+  #highlights {
+    grid-area: auto;
+  }
+  .figures h2 {
+    font-size: 16px;
+  }
+  .overDetail {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .overRuns {
+    min-width: 46px;
+    text-align: right;
+  }
+  .over h3 {
+    margin-right: auto;
+  }
+  .rounds {
+    margin: auto;
+  }
+  .atGlance div {
+    justify-content: flex-end;
+  }
+  .atGlance {
+    grid-template-columns: 1fr 1fr 1.6fr 1fr;
+  }
+}
+@media (max-width: 610px) {
+  .sideText {
+    text-shadow:
+      0 2px 8px #03152c,
+      0 0 16px #03152c;
+  }
+}
+@media (max-width: 389px) {
+  .app .soundWrap {
+    margin-right: 0;
+  }
+}
+@media (max-width: 380px) {
+  #card {
+    width: calc(100% - 20px);
+  }
+  .overRuns {
+    min-width: 39px;
+  }
+  .atGlance dt {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .app:is(.page-live, .page-analysis) .hit.out {
+    font-size: 18px;
+  }
+  .app:is(.page-live, .page-analysis) .hit:before,
+  .app:is(.page-live, .page-analysis) .hit:after {
+    display: none;
+  }
+  .over {
+    --ball-size: 22px;
+    --ball-gap: 5px;
+  }
+  .over,
+  .overDetail {
+    gap: 5px;
+  }
+}

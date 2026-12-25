@@ -1,0 +1,339 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.auth {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  width: min(840px, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  box-shadow: 0 35px 140px #02091e80;
+  overscroll-behavior: contain;
+}
+.auth[open] {
+  animation: openAuth 0.36s var(--ease);
+}
+.auth::backdrop {
+  background: #030918b3;
+  backdrop-filter: blur(7px);
+  animation: veil 0.24s ease-out;
+}
+@keyframes openAuth {
+  from {
+    opacity: 0.3;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+.authInner {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  min-height: 508px;
+}
+.cover {
+  background:
+    linear-gradient(0deg, #040d20 0%, #030d22ad 21%, transparent 54%),
+    url(/batters.webp) left bottom / auto 96% no-repeat,
+    url(/stadium.webp) left center / cover;
+  position: relative;
+  isolation: isolate;
+}
+.authCaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px;
+  color: white;
+}
+.authCaption .wordmark {
+  font-size: 20px;
+  letter-spacing: -1px;
+}
+.authCaption img {
+  width: 30px;
+}
+.authCaption .wordmark em {
+  display: inline;
+  font-size: 9px;
+}
+.authCaption strong {
+  display: block;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+  font-size: 43px;
+  font-weight: 840;
+  margin: 20px 0 3px;
+}
+.authCaption strong em {
+  color: var(--lime);
+  font-style: normal;
+}
+.credentials {
+  display: flex;
+  position: relative;
+  padding: 55px 48px 41px;
+  align-items: center;
+  min-width: 0;
+}
+.dismiss {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  background: var(--gray);
+}
+.formBody {
+  width: 100%;
+  animation: slideForm 0.35s var(--ease);
+}
+@keyframes slideForm {
+  from {
+    opacity: 0.2;
+    transform: translateX(10px);
+  }
+}
+.formBody h2 {
+  font-size: 30px;
+  font-weight: 785;
+  line-height: 1.15;
+}
+.formBody p {
+  font-size: 14px;
+  color: var(--text);
+  margin: 10px 0 24px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.authField {
+  margin-top: 17px;
+}
+.authField label {
+  display: block;
+  font-size: 13px;
+  font-weight: 660;
+  margin-bottom: 7px;
+}
+.inputFrame {
+  display: flex;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  align-items: center;
+  padding-left: 14px;
+  gap: 10px;
+  color: var(--muted);
+  background: var(--card);
+  transition:
+    border 0.15s,
+    box-shadow 0.15s;
+}
+.inputFrame:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--wash);
+}
+.inputFrame:has([aria-invalid='true']) {
+  border-color: var(--red);
+}
+.inputFrame svg {
+  width: 18px;
+  height: 18px;
+}
+.inputFrame input {
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  padding: 12px 6px 12px 0;
+  font-size: 16px;
+  outline: 0;
+}
+.inputFrame input::placeholder {
+  font-size: 14px;
+}
+.reveal {
+  padding-inline: 12px;
+  height: 43px;
+}
+.authField small {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.authField .caps {
+  color: var(--gold);
+}
+.authField .fieldError {
+  color: var(--red);
+}
+.passwordRequirements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.passwordRequirements li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.passwordRequirements svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.passwordRequirements .met {
+  color: var(--green);
+}
+.passwordRequirements .unmet {
+  color: var(--red);
+}
+#submitAuth {
+  min-height: 48px;
+  margin-top: 24px;
+  gap: 12px;
+  font-size: 15px;
+}
+.authSwap {
+  font-size: 13px;
+  text-align: center;
+  color: var(--text);
+  margin-top: 17px;
+}
+.authSwap button {
+  margin-left: 2px;
+  font-weight: 680;
+}
+.identity strong {
+  display: block;
+  margin-top: 28px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.identity dl {
+  padding: 16px;
+  background: var(--gray);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+  border-radius: 13px;
+}
+.identity dd {
+  font-size: 18px;
+  font-weight: 710;
+  margin: 0;
+  text-transform: capitalize;
+}
+.identity dt {
+  font-size: 12px;
+  color: var(--text);
+}
+.spin {
+  animation: rotate 0.8s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 820px) {
+  .authInner {
+    grid-template-columns: 40% 1fr;
+  }
+  .credentials {
+    padding: 50px 27px 28px;
+  }
+  .authCaption {
+    padding: 23px;
+  }
+  .authCaption strong {
+    font-size: 34px;
+  }
+}
+@media (max-width: 650px) {
+  .auth {
+    width: min(420px, 94vw);
+    border-radius: 19px;
+  }
+  .authInner {
+    display: block;
+    min-height: 0;
+    position: relative;
+  }
+  .cover {
+    height: clamp(82px, 15dvh, 125px);
+    background:
+      linear-gradient(90deg, #07152bf7 12%, #07152b 35%, #07152b00 73%, #07152b88),
+      url('/batters.webp') right 15% / 90% auto no-repeat,
+      #07152b;
+  }
+  .authCaption {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 18px;
+  }
+  .authCaption strong {
+    display: none;
+  }
+  .credentials {
+    position: static;
+    padding: 23px;
+  }
+  .dismiss {
+    background: #07152bba;
+    color: white;
+    top: 10px;
+    right: 10px;
+  }
+  .dismiss:hover {
+    background: #143566;
+  }
+  .formBody h2 {
+    font-size: 25px;
+  }
+  .formBody p {
+    margin-bottom: 16px;
+  }
+  .authField {
+    margin-top: 13px;
+  }
+  #submitAuth {
+    margin-top: 18px;
+  }
+  .authSwap {
+    margin-top: 12px;
+  }
+}
+@media (max-height: 510px) {
+  .cover {
+    display: none;
+  }
+  .authInner {
+    display: block;
+    min-height: 0;
+  }
+  .auth {
+    width: min(450px, 92vw);
+  }
+  .dismiss {
+    background: var(--gray);
+    color: var(--ink);
+  }
+  .credentials {
+    padding: 27px;
+  }
+}

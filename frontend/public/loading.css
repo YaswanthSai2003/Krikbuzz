@@ -1,0 +1,159 @@
+/* The same shell is used before JavaScript loads and until the first score snapshot arrives. */
+.matchBoot {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 28%, #173a6855, transparent 60%),
+    linear-gradient(180deg, #071529e8 0%, #081a32dd 58%, #081426f5 100%),
+    url('/stadium.webp') center / cover no-repeat, #081426;
+  color: #f6f9ff;
+  font: 14px/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+body:has(.matchBoot) {
+  margin: 0;
+  background: #081426;
+}
+.matchBootContent {
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  padding: 34px 24px 28px;
+  border: 1px solid #c5dbff26;
+  border-radius: 24px;
+  background: #0b1d36df;
+  box-shadow: 0 22px 80px #02081780;
+}
+.bootBrand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: clamp(25px, 6vw, 32px);
+  font-weight: 850;
+  letter-spacing: -1.2px;
+}
+.bootBrand img {
+  flex: none;
+}
+.bootBrand em {
+  font-size: 10px;
+  letter-spacing: .07em;
+  font-weight: 800;
+  color: #cbff49;
+  padding: 2px 5px;
+  border: 1px solid #cbff4966;
+  border-radius: 4px;
+}
+.bootOrbit {
+  width: 84px;
+  height: 84px;
+  margin: 31px auto 27px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.bootOrbit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ffffff18;
+  border-top-color: #cbff49;
+  border-right-color: #cbff4966;
+  border-radius: 50%;
+  animation: bootRotate 1.1s linear infinite;
+}
+.bootBall {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, #fff, #d9e6fa 52%, #849ab8 100%);
+  box-shadow: 0 4px 12px #020a14b3;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  transform: rotate(-29deg);
+}
+.bootBall::before {
+  content: '';
+  position: absolute;
+  inset: -4px 15px;
+  border: 2px dashed #263c59;
+  border-radius: 50%;
+}
+.bootMatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #d7e5f9;
+  font-size: 14px;
+  font-weight: 650;
+}
+.bootMatch img {
+  display: inline-block;
+  border-radius: 3px;
+}
+.matchBoot h1 {
+  margin: 16px 0 6px;
+  color: #f6f9ff;
+  font-size: clamp(20px, 5.25vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+.matchBoot p {
+  margin: 0 auto;
+  max-width: 290px;
+  color: #b6c9e4;
+  font-size: 13px;
+}
+.bootProgress {
+  margin: 24px auto 0;
+  width: min(200px, 100%);
+  height: 4px;
+  background: #ffffff15;
+  border-radius: 100px;
+  overflow: hidden;
+}
+.bootProgress::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 42%;
+  background: #cbff49;
+  border-radius: inherit;
+  animation: bootProgress 1.5s ease-in-out infinite;
+}
+.bootRetry {
+  margin: 22px auto 0;
+  min-height: 44px;
+  padding: 10px 25px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 760;
+  cursor: pointer;
+  background: #cbff49;
+  color: #0a182a;
+}
+.bootRetry:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.matchBoot.isRetrying .bootOrbit::before {
+  animation-play-state: paused;
+  border-color: #f2b759;
+}
+@keyframes bootRotate { to { transform: rotate(360deg); } }
+@keyframes bootProgress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(240%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bootOrbit::before, .bootProgress::before { animation: none; }
+  .bootProgress::before { width: 100%; opacity: .55; }
+}

@@ -1,0 +1,36 @@
+TEAMS = [
+    (
+        "IND",
+        "India",
+        [
+            "A. Rao",
+            "V. Iyer",
+            "S. Das",
+            "R. Gill",
+            "K. Nair",
+            "D. Singh",
+            "A. Reddy",
+            "N. Shah",
+            "S. Khan",
+            "P. Roy",
+            "J. Yadav",
+        ],
+    ),
+    (
+        "AUS",
+        "Australia",
+        [
+            "W. Hayes",
+            "J. Ellis",
+            "A. Reid",
+            "T. Kent",
+            "M. West",
+            "B. Ford",
+            "L. Turner",
+            "S. Adams",
+            "D. Jones",
+            "N. Hart",
+            "O. Bell",
+        ],
+    ),
+]

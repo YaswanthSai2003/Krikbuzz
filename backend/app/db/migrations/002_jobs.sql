@@ -1,0 +1,2 @@
+ALTER TABLE summaries ADD COLUMN lease DOUBLE PRECISION NOT NULL DEFAULT 0;
+CREATE INDEX IF NOT EXISTS pending_summaries ON summaries(seq) WHERE payload IS NULL;

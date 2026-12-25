@@ -1,0 +1,5 @@
+-r requirements.txt
+redis==7.4.1
+pywebpush==2.5.0
+cryptography>=44
+psycopg[binary,pool]==3.3.10

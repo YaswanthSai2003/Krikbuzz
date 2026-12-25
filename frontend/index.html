@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091426">
+  <meta name="description" content="India vs Australia, a live simulated T20 match. Follow every delivery, predict runs, chat and ask questions about the scorecard.">
+  <title>Krikbuzz Live · India vs Australia</title>
+  <link rel="preload" as="image" href="/stadium.webp">
+  <link rel="preload" as="image" href="/batters.webp">
+  <link rel="stylesheet" href="/loading.css">
+  <link rel="icon" href="/mark.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+  <div id="root">
+    <main class="matchBoot" aria-label="Krikbuzz Live">
+      <div class="matchBootContent">
+        <div class="bootBrand"><img src="/mark.svg" alt="" width="43" height="34"> Krikbuzz <em>LIVE</em></div>
+        <div class="bootOrbit" aria-hidden="true"><i class="bootBall"></i></div>
+        <div class="bootMatch"><img src="/IND.svg" alt="" width="24" height="16"> India <span>vs</span> Australia <img src="/AUS.svg" alt="" width="24" height="16"></div>
+        <div role="status">
+          <h1>Connecting to the match</h1>
+          <p>Getting the live score and latest deliveries.</p>
+        </div>
+        <div class="bootProgress" aria-hidden="true"></div>
+        <noscript><p>Enable JavaScript to open the live match centre.</p></noscript>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

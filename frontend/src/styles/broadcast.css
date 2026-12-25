@@ -1,0 +1,435 @@
+.ticker {
+  position: fixed;
+  inset: 76px 0 auto;
+  z-index: 9;
+  background: linear-gradient(103deg, #09173a, #142c64 52%, #071836);
+  color: white;
+  box-shadow: 0 6px 18px #08204e21;
+  animation: slideIn 0.22s ease-out;
+}
+@keyframes slideIn {
+  from {
+    transform: translateY(-16%);
+    opacity: 0;
+  }
+}
+.ticker .frame,
+.miniTeam,
+.miniRate,
+.miniOver,
+.up {
+  display: flex;
+  align-items: center;
+}
+.ticker .frame {
+  height: 57px;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 560;
+}
+.miniTeam {
+  gap: 9px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.miniTeam img,
+.inningsTeam img {
+  width: 23px;
+  border-radius: 3px;
+}
+.miniTeam b {
+  font-size: 22px;
+  font-weight: 770;
+  letter-spacing: -0.04em;
+}
+.miniTeam span {
+  font-size: 14px;
+  color: #d5e0fa;
+  font-weight: 500;
+}
+.miniRate {
+  color: #c6d7ff;
+  gap: 6px;
+  font-size: 13px;
+}
+.miniRate b {
+  color: #fff;
+}
+.miniDetail {
+  color: #d4ff86;
+  border-left: 1px solid #fff4;
+  padding-left: 18px;
+  font-size: 13px;
+  font-weight: 640;
+}
+.miniOver {
+  margin-left: auto;
+  color: #d9e5ff;
+  gap: 12px;
+  font-size: 13px;
+}
+.miniOver .rounds {
+  max-width: none;
+}
+.miniOver .round {
+  background: #ffffff29;
+  color: white;
+  height: 26px;
+  width: 26px;
+}
+.miniOver .round.four {
+  background: #00835a;
+}
+.miniOver .round.six {
+  background: #8553f3;
+}
+.miniOver .round.out {
+  background: #e12549;
+}
+.up {
+  gap: 7px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-width: 111px;
+  background: #ffffff18;
+  font-size: 13px;
+}
+.up:hover {
+  background: #ffffff32;
+}
+.up svg {
+  width: 16px;
+}
+.lastCall.six,
+.lastCall.four,
+.lastCall.out {
+  font-weight: 860;
+  letter-spacing: 0.03em;
+  animation: pop 0.3s ease-out;
+}
+.lastCall.six {
+  color: #ffe269;
+}
+.lastCall.four {
+  color: #79ffce;
+}
+.lastCall.out {
+  color: #ff96a7;
+}
+.muteNow {
+  display: none;
+}
+@media (max-width: 820px) {
+  .muteNow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 31px;
+    height: 31px;
+    color: var(--lime);
+    border-radius: 50%;
+    background: #ffffff14;
+  }
+  .muteNow svg {
+    height: 16px;
+    width: 16px;
+  }
+}
+.wheelCard {
+  background:
+    radial-gradient(ellipse at 20% 50%, #143f72, transparent 61%),
+    linear-gradient(128deg, #0a1938, #101f43 70%, #102958);
+  color: #fff;
+  padding: 19px 22px 14px;
+  position: relative;
+  overflow: hidden;
+}
+.wheelCard:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(125deg, transparent 0 36px, #dce7ff09 37px, transparent 38px);
+  pointer-events: none;
+}
+.wheelCard h2 svg {
+  color: #9ffce6;
+}
+.inningsTeam {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 680;
+  color: #eff5ff;
+}
+.inningsTeam img {
+  width: 20px;
+}
+.wheelBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+.field {
+  width: 100%;
+  height: auto;
+  max-width: 344px;
+  justify-self: center;
+  filter: drop-shadow(1px 6px 11px #020c2844);
+}
+.spoke line {
+  stroke-dasharray: 160;
+  animation: trace 0.4s ease-out;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.shotKey {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 7px;
+  color: #edf2ff;
+  font-size: 13px;
+  min-height: 36px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  font-weight: 520;
+}
+.shotKey b {
+  margin-left: auto;
+  font-weight: 720;
+  font-size: 16px;
+  color: #fff;
+}
+.shotKey i {
+  width: 8px;
+  height: 8px;
+  background: var(--tone);
+  border-radius: 50%;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+.category6 {
+  --tone: #ffb842;
+}
+.category4 {
+  --tone: #80ffb1;
+}
+.category1 {
+  --tone: #6fcbff;
+}
+.shotKey[aria-pressed='true'],
+.shotKey:hover {
+  background: #ffffff15;
+  border-color: #ffffff47;
+}
+.key:has([aria-pressed='true']) .shotKey[aria-pressed='false'] {
+  opacity: 0.74;
+}
+.clearFilter,
+.key > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  color: #c7d8ee;
+  font-size: 11px;
+  text-align: center;
+}
+.clearFilter svg {
+  width: 14px;
+}
+.momentum {
+  padding: 19px 22px 17px;
+  background: var(--card);
+}
+.momentum .sectionTitle > span {
+  font-weight: 590;
+  font-size: 12px;
+  color: var(--text);
+}
+.momentum h2 {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  gap: 8px;
+}
+.momentum h2 svg {
+  width: 19px;
+}
+.histogram {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  position: relative;
+  min-height: 164px;
+  align-items: stretch;
+  margin-top: 6px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 28px,
+    var(--rule) 28px 29px,
+    transparent 29px 30px
+  );
+}
+.histogram button,
+.future {
+  flex-direction: column;
+  gap: 6px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 520;
+  border-radius: 7px;
+}
+.histogram button svg {
+  width: 26px;
+  height: revert;
+  max-width: 88%;
+  color: #658bff;
+  transition: height 0.25s;
+}
+.histogram button b {
+  font-size: 12px;
+  line-height: 1.05;
+  color: var(--text);
+}
+.histogram button.now svg {
+  color: var(--green);
+}
+.histogram button.now span,
+.histogram button.now b {
+  color: var(--green);
+  font-weight: 770;
+}
+.histogram button:hover,
+.histogram button[aria-pressed='true'] {
+  background: var(--wash);
+}
+.histogram button[aria-pressed='true'] svg {
+  color: var(--blue);
+}
+.future:before {
+  content: '';
+  height: 3px;
+  width: 65%;
+  background: var(--line);
+  border-radius: 6px;
+}
+#insights {
+  margin-top: 20px;
+}
+#insights .inningsTabs {
+  margin: 0 auto 20px;
+}
+.charts {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.charts section {
+  padding: 24px;
+}
+.charts .wheelCard {
+  grid-row: span 2;
+}
+.charts .wheelBody {
+  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(143px, 32%);
+  gap: 22px;
+  min-height: calc(100% - 52px);
+}
+.charts .shotKey {
+  font-size: 15px;
+  padding: 12px;
+  gap: 10px;
+}
+.charts .shotKey b {
+  font-size: 19px;
+}
+.charts .sectionTitle {
+  flex-wrap: wrap;
+}
+.charts h2 {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+.charts .histogram {
+  margin-top: 17px;
+}
+.charts .histogram svg {
+  width: 34px;
+}
+.charts .momentum .sectionTitle > span {
+  font-size: 13px;
+}
+.runSources {
+  --boundaries: #547aff;
+  --running: #00af88;
+  --extras: #f5ad31;
+}
+.runSources strong {
+  color: var(--blue);
+  font-size: 14px;
+}
+.runSources > svg {
+  height: 11px;
+  width: 100%;
+  border-radius: 6px;
+  margin: 20px 0;
+  background: var(--gray);
+}
+.runSources dl {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+  margin: 0;
+}
+.runSources dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 530;
+  font-size: 13px;
+}
+.runSources dd {
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -0.04em;
+  margin: 1px 0 0 14px;
+}
+.runSources i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.runSources svg rect:nth-child(1),
+.runSources dl div:nth-child(1) i {
+  background: var(--boundaries);
+  fill: var(--boundaries);
+}
+.runSources svg rect:nth-child(2),
+.runSources dl div:nth-child(2) i {
+  background: var(--running);
+  fill: var(--running);
+}
+.runSources svg rect:nth-child(3),
+.runSources dl div:nth-child(3) i {
+  background: var(--extras);
+  fill: var(--extras);
+}

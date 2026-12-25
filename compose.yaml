@@ -1,0 +1,79 @@
+x-service: &api
+  build: .
+  restart: unless-stopped
+  environment:
+    APP_ENV: ${APP_ENV:-development}
+    DATABASE_URL: postgresql://cricket@db:5432/krikbuzz
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/configure.py before starting Compose}
+    REDIS_URL: redis://redis:6379/0
+    LLM_BASE_URL: ${LLM_BASE_URL:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    LLM_BATCH_SIZE: ${LLM_BATCH_SIZE:-}
+    LLM_DAILY_LIMIT: ${LLM_DAILY_LIMIT:-480}
+    LLM_BATCH_DAILY_LIMIT: ${LLM_BATCH_DAILY_LIMIT:-330}
+    LLM_RPM_LIMIT: ${LLM_RPM_LIMIT:-12}
+    VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_FILE: ${VAPID_PRIVATE_FILE:-}
+    VAPID_CONTACT: ${VAPID_CONTACT:-}
+    FORWARDED_ALLOW_IPS: '*'
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ./data:/srv/data:ro
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cricket
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/configure.py}
+      POSTGRES_DB: krikbuzz
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "cricket", "-d", "krikbuzz"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+  first:
+    <<: *api
+    ports:
+      - "127.0.0.1:8001:8000"
+  second:
+    <<: *api
+    ports:
+      - "127.0.0.1:8002:8000"
+  edge:
+    profiles: [public]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      first:
+        condition: service_healthy
+      second:
+        condition: service_healthy
+volumes:
+  pgdata:
+  certificates:

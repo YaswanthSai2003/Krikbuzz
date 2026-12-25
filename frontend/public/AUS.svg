@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+ <path fill="#123598" d="M0 0H90V60H0z"/><g transform="translate(8 0)">
+ <path stroke="white" stroke-width="5" d="M0 0l39 28M39 0 0 28"/><path stroke="#e3243a" stroke-width="2.3" d="M0 0l39 28M39 0 0 28"/>
+ <path stroke="white" stroke-width="9" d="M0 14h39M19.5 0v28"/><path stroke="#e3243a" stroke-width="5.6" d="M0 14h39M19.5 0v28"/></g>
+ <path id="star" fill="white" d="M0 -5 1 -2 4 -3 2 -0.5 5 1.2 2 1.5 2.3 4.6 0 2.6-2.3 4.6-2 1.5-5 1.2-2 -0.5-4 -3-1 -2Z"/>
+ <use href="#star" transform="translate(31 42) scale(1.65)"/><use href="#star" transform="translate(56 13) scale(.8)"/><use href="#star" transform="translate(65 23) scale(.75)"/><use href="#star" transform="translate(49 29) scale(.85)"/><use href="#star" transform="translate(59 46) scale(.85)"/><use href="#star" transform="translate(61 33) scale(.5)"/>
+</svg>

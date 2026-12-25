@@ -1,0 +1,12 @@
+{$SITE_ADDRESS} {
+    encode gzip
+    request_body {
+        max_size 8KB
+    }
+    reverse_proxy first:8000 second:8000 {
+        lb_policy round_robin
+        health_uri /api/ready
+        health_interval 10s
+        health_timeout 4s
+    }
+}
