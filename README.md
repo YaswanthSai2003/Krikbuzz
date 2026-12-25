@@ -4,6 +4,47 @@ A mobile-first match centre for a simulated India–Australia T20. The `demo` ma
 
 The React client and FastAPI server are separate projects served from one origin. FastAPI serves the built UI, REST endpoints and WebSocket on port 8000. Development uses SQLite by default. The included Compose stack runs two app instances with PostgreSQL and Redis.
 
+## Live demo
+
+**[Open Krikbuzz Live](https://http--krikbuzz--94yzrhhs4ql2.code.run)** · [Public health check](https://http--krikbuzz--94yzrhhs4ql2.code.run/api/health) · [Architecture](ARCHITECTURE.md)
+
+The public demo runs on Northflank in London using one FastAPI container, a private managed PostgreSQL 17 database, and Google Gemini. No local machine is required to keep the simulator running. The optional Redis/Caddy multi-instance configuration is included in the repository but is not enabled on the submitted deployment.
+
+### Architecture at a glance
+
+```mermaid
+flowchart LR
+    Fan["React / PWA"] <-->|HTTPS + WSS| Edge["Northflank ingress"]
+    Edge <--> App["FastAPI: API, simulator, WebSocket hub"]
+    App <-->|Private TLS| DB[("PostgreSQL 17")]
+    App <-->|Validated requests| AI["Gemini"]
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full data model, delivery and replay protocol, AI safeguards, scaling diagram and trade-offs.
+
+### Public release test (26 December 2026)
+
+| Measurement | Observed result |
+| --- | ---: |
+| Automated pre-flight checks | 13/13 passed |
+| Concurrent WebSocket clients | 50 |
+| Ball messages received | 500/500 |
+| Median delivery latency (estimated) | 127.5 ms |
+| P95 delivery latency (estimated) | 332.5 ms |
+| Maximum delivery latency (conservative bound) | 436.0 ms |
+| Clock-calibration uncertainty (full range) | 205.0 ms |
+| Longest interval between deliveries | 2,403 ms |
+| Reconnect replay | 12 missed balls, ordered; then live ball |
+| Public release check | Passed |
+
+Reproduce against the public deployment:
+
+```sh
+python -m scripts.release_check --base https://http--krikbuzz--94yzrhhs4ql2.code.run
+```
+
+The test measures from an external client, calibrates the clock against the server, and requires a conservative maximum below one second. These results are from a single observed run, not a service-level guarantee or proof of 100,000-client capacity. The separate manual checks in [VERIFICATION.md](VERIFICATION.md) cover user flows and device-dependent features.
+
 ## Start on Windows
 
 Use Python 3.11 or 3.12. A fresh Git checkout also needs Node.js 22.14 or newer and npm to build the client. Open the project root in VS Code and run this in PowerShell.
@@ -29,7 +70,7 @@ python dev.py
 
 ## Configure Gemini
 
-Local development works with deterministic commentary and a limited set of questions before a model is configured. To enable the model, keep your existing private `.env` or copy `.env.example` to `.env` in the project root. For a Gemini project, set the following values and replace the placeholder with a private key. Use a model available to that project.
+Local development works with deterministic commentary and a limited set of questions before a model is configured. To enable the model, keep your existing private `.env` or copy [`.env.example`](.env.example) to `.env` in the project root. For a Gemini project, set the following values and replace the placeholder with a private key. Use a model available to that project.
 
 ```dotenv
 LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
@@ -76,7 +117,7 @@ There are no pre-seeded public accounts or default administrator passwords. On a
 | Second fan | `second@example.org` | `LocalFan2026!` |
 | Admin candidate | `admin@example.org` | `LocalAdmin2026!` |
 
-Sign-up always creates a fan. To test administrator simulation, stop the isolated local server, run `python -m backend.app.admin admin@example.org` in its Python environment, restart and sign in again. Promotion revokes existing sessions. A normal fan cannot invoke the simulation endpoint. On the public site, evaluators can register their own fans; any necessary admin access should be provisioned privately.
+Sign-up always creates a fan. To test administrator simulation, stop the isolated local server, run `python -m backend.app.admin admin@example.org` in its Python environment, restart and sign in again. Promotion revokes existing sessions. A normal fan cannot invoke the simulation endpoint. On the public site, evaluators can register distinct fan accounts with their own test email and password, then use those credentials to log in. Shared public test credentials are deliberately not pre-seeded; administrator access must be provisioned privately.
 
 The server requires passwords of 8–128 characters, including uppercase, lowercase, a digit and a special character. The signup form shows these requirements as they are satisfied.
 
@@ -98,15 +139,15 @@ Implementation status is separate from verification on the final public URL.
 | Requirement | Implementation | Verification |
 | --- | --- | --- |
 | M1 — Auth and roles | Signup, login, logout, scrypt, expiring bearer sessions, server-side roles | Local contract tests |
-| M2 — Live feed | Persistent sequence, scorecard, extras and legal-ball run rate; looping T20 every 2.4 seconds | Local cricket, persistence and contract tests |
-| M3 — Realtime | WebSocket fan-out, ordered replay before live traffic, reconnect recovery | Local 50-client load check; rerun on public URL |
+| M2 — Live feed | Persistent sequence, scorecard, extras and legal-ball run rate; looping T20 every 2.4 seconds | Local cricket, persistence and contract tests; public simulator and REST replay passed |
+| M3 — Realtime | WebSocket fan-out, ordered replay before live traffic, reconnect recovery | Public 50-client load check passed; ordered reconnect passed |
 | M4 — Predictions | Three buckets, atomic lock and uniqueness, 10/3/0 scoring, live rankings | Local scoring and contract tests |
 | M5 — Fan chat | Per-user rate limit, realtime messages, local abuse filter and model moderation | Local contract and provider-response tests; verify real model and live chat |
-| M6 — AI | Ball-scoped commentary, constrained statistics queries, out-of-scope refusal | Local validation tests and separate provider smoke tests; monitor live model coverage |
+| M6 — AI | Ball-scoped commentary, constrained statistics queries, out-of-scope refusal | Local validation and provider smoke tests; public commentary and Q&A checks passed; monitor model coverage |
 | M7 — Product quality | Responsive views, keyboard controls, loading, empty, offline and error states | Frontend tests and build; browser, keyboard and device checks required |
-| G1 — Redis scaling | Two instances, shared PostgreSQL, Redis wakeups and durable event reader | Run the two-instance Compose check |
+| G1 — Redis scaling | Two instances, shared PostgreSQL, Redis wakeups and durable event reader | Optional Compose configuration; Redis is not enabled on the submitted deployment |
 | G2 — Innings summary | Three validated highlights at innings end | Local and provider batch checks; verify live innings transition |
-| Bonus — PWA, push, voice | Offline public scorecard, optional Web Push, supported-browser speech input | Requires public HTTPS and compatible-device checks; Web Push requires VAPID configuration |
+| Bonus — PWA, push, voice | Offline public scorecard, optional Web Push, supported-browser speech input | Public offline worker available; full offline, voice and Web Push behavior requires compatible-device checks and VAPID for background push |
 
 ## AI usage log
 
