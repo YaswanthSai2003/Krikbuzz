@@ -51,7 +51,7 @@ On a phone, check both innings at widths from 320 to 430 CSS pixels. Verify that
 
 ## Public release
 
-Use [the deployment guide](DEPLOYMENT.md) to verify two instances, HTTPS and the externally accessible URL. From a machine with a synchronized clock, run the release check without `--local` against the actual origin. Check prediction locking and settlement with two independent accounts. Exercise chat delivery, HTTP 422 for abuse and HTTP 429 after five attempts in ten seconds. Check push notifications and voice on compatible devices.
+Use [the deployment guide](DEPLOYMENT.md) to verify two instances, HTTPS and the externally accessible URL. From a separate machine, run the release check without `--local` against the actual origin. Clock calibration uses /api/clock and client monotonic time; the test checks the conservative maximum against the original one-second requirement. Check prediction locking and settlement with two independent accounts. Exercise chat delivery, HTTP 422 for abuse and HTTP 429 after five attempts in ten seconds. Check push notifications and voice on compatible devices.
 
 ## Scope of the final local build check
 

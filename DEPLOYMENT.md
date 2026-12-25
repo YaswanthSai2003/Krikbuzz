@@ -31,7 +31,7 @@ The browser, REST contract and WebSocket must all resolve on the same public ori
 
 ## 3. Verify the candidate
 
-From a separate machine with an accurate clock, substitute your actual origin in the following command. It reads public data, checks match questions and opens 50 sockets. It will fail for an unconfigured model, fallback-only commentary, gaps, slow delivery or incorrect contract responses.
+From a separate machine, substitute your actual origin in the following command. It reads public data, checks match questions and opens 50 sockets. The test calibrates against /api/clock before and after sampling, reports clock uncertainty, and requires a conservative maximum latency below one second. In a multi-instance deployment the servers must still share synchronized clocks. It will fail for an unconfigured model, fallback-only commentary, gaps, slow delivery or incorrect contract responses.
 
 ```sh
 python -m scripts.release_check --base https://match.example.org

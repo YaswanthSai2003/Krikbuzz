@@ -13,6 +13,12 @@ def health():
     return {"status": "ok"}
 
 
+@router.get("/api/clock")
+def clock():
+    """Server wall time for clock-independent delivery latency measurements."""
+    return {"serverTimeMs": time.time_ns() // 1_000_000}
+
+
 @router.get("/api/ready")
 def ready(request: Request):
     delta = time.time() - store.read("SELECT due FROM matches WHERE id='demo'")[0]["due"]
